@@ -3,56 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>炸弹人游戏</title>
+    <title>项目导航</title>
     <style>
-        body {
+        * {
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
         }
+
         .container {
             text-align: center;
-            background: white;
-            padding: 40px 60px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #a0aec0;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
             border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 35px;
+            transition: all 0.3s ease;
+            cursor: pointer;
         }
-        h1 {
-            color: #333;
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(0, 210, 255, 0.4);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            margin: 0 auto 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1);
+        }
+
+        .icon-manual {
+            background: linear-gradient(135deg, #4d96ff, #3580f6);
+        }
+
+        .icon-game {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: #a0aec0;
+            line-height: 1.6;
             margin-bottom: 20px;
-            font-size: 2.5em;
         }
-        .play-btn {
+
+        .card-btn {
             display: inline-block;
-            padding: 15px 40px;
-            font-size: 1.2em;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 12px 30px;
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
             color: white;
             text-decoration: none;
-            border-radius: 50px;
-            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
         }
-        .play-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+
+        .card-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 210, 255, 0.4);
         }
-        .description {
-            color: #666;
-            margin-top: 20px;
-            font-size: 1.1em;
+
+        .footer {
+            margin-top: 40px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                padding: 25px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>💣 炸弹人游戏</h1>
-        <a href="bomberman.html" class="play-btn">开始游戏</a>
-        <p class="description">经典炸弹人游戏，支持人机对战和双人对战</p>
+        <div class="header">
+            <h1 class="title">� 项目导航</h1>
+            <p class="subtitle">选择您想要访问的页面</p>
+        </div>
+
+        <div class="card-grid">
+            <a href="manual.html" class="card" style="text-decoration: none;">
+                <div class="card-icon icon-manual">📖</div>
+                <h2 class="card-title">产品说明书</h2>
+                <p class="card-desc">查看灵巧手产品的详细说明文档，包括机械结构、感知系统、接口说明、软件开发等内容。</p>
+                <span class="card-btn">查看文档</span>
+            </a>
+
+            <a href="bomberman.html" class="card" style="text-decoration: none;">
+                <div class="card-icon icon-game">💣</div>
+                <h2 class="card-title">炸弹人游戏</h2>
+                <p class="card-desc">经典炸弹人小游戏，支持人机对战和双人对战模式，包含多种道具和连锁爆炸效果。</p>
+                <span class="card-btn">开始游戏</span>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 项目演示 | 欢迎访问</p>
+        </div>
     </div>
 </body>
 </html>
