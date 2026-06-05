@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>炸弹人游戏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --bg-card: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --accent-primary: #4a90d9;
+            --accent-secondary: #e74c3c;
+            --border-color: #e0e0e0;
+            --wall-color: #8b4513;
+            --brick-color: #cd853f;
+            --player1-color: #4a90d9;
+            --player2-color: #e74c3c;
+            --bomb-color: #333333;
+            --explosion-color: #f39c12;
+            --powerup-color: #27ae60;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-primary: #6bb3e6;
+            --accent-secondary: #ff6b6b;
+            --border-color: #2a2a4a;
+            --wall-color: #654321;
+            --brick-color: #8b7355;
+            --player1-color: #6bb3e6;
+            --player2-color: #ff6b6b;
+            --bomb-color: #555555;
+            --explosion-color: #ffaa00;
+            --powerup-color: #39d98a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .game-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .control-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 15px 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .control-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: darken(var(--accent-primary), 10%);
+            transform: scale(1.05);
+        }
+
+        .btn-danger {
+            background: var(--accent-secondary);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: darken(var(--accent-secondary), 10%);
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            background: var(--bg-card);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .game-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(13, 1fr);
+            gap: 2px;
+            background: var(--bg-secondary);
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .cell {
+            width: 35px;
+            height: 35px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .cell.wall {
+            background: linear-gradient(145deg, var(--wall-color), #654321);
+            box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .cell.brick {
+            background: linear-gradient(145deg, var(--brick-color), #b87333);
+            box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+
+        .cell.empty {
+            background: var(--bg-card);
+        }
+
+        .cell.player1 {
+            background: radial-gradient(circle, var(--player1-color), #2980b9);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--player1-color);
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        .cell.player2 {
+            background: radial-gradient(circle, var(--player2-color), #c0392b);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--player2-color);
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        .cell.bomb {
+            background: radial-gradient(circle, var(--bomb-color), #1a1a1a);
+            border-radius: 50%;
+            animation: bomb-pulse 0.5s ease-in-out infinite;
+        }
+
+        .cell.explosion {
+            background: radial-gradient(circle, var(--explosion-color), #e67e22);
+            animation: explode 0.3s ease-out;
+        }
+
+        .cell.powerup {
+            border-radius: 50%;
+            animation: powerup-glow 1.5s ease-in-out infinite;
+        }
+
+        .cell.powerup-bomb {
+            background: radial-gradient(circle, #3498db, #2980b9);
+            box-shadow: 0 0 10px #3498db;
+        }
+
+        .cell.powerup-power {
+            background: radial-gradient(circle, #e74c3c, #c0392b);
+            box-shadow: 0 0 10px #e74c3c;
+        }
+
+        .cell.powerup-speed {
+            background: radial-gradient(circle, #f39c12, #e67e22);
+            box-shadow: 0 0 10px #f39c12;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes bomb-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(0.9); }
+        }
+
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        @keyframes powerup-glow {
+            0%, 100% { box-shadow: 0 0 5px var(--powerup-color); }
+            50% { box-shadow: 0 0 20px var(--powerup-color); }
+        }
+
+        .info-panel {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+            min-width: 250px;
+        }
+
+        .info-panel h3 {
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--accent-primary);
+            padding-bottom: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text-secondary);
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .game-status {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .status-win {
+            color: #27ae60;
+        }
+
+        .status-lose {
+            color: #e74c3c;
+        }
+
+        .status-draw {
+            color: #f39c12;
+        }
+
+        .instructions {
+            margin-top: 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .instructions h3 {
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .instructions ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .instructions li {
+            padding: 8px 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .instructions li:last-child {
+            border-bottom: none;
+        }
+
+        .key-hint {
+            display: inline-block;
+            background: var(--bg-secondary);
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin: 0 5px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 600px) {
+            .cell {
+                width: 25px;
+                height: 25px;
+                font-size: 0.9rem;
+            }
+
+            .game-board {
+                grid-template-columns: repeat(13, 1fr);
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .game-area {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .info-panel {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    
+    <div class="container">
+        <header>
+            <h1>💣 炸弹人游戏</h1>
+            <p class="text-secondary">经典炸弹人游戏，支持人机对战和双人对战</p>
+        </header>
+
+        <div class="game-controls">
+            <div class="control-card">
+                <p style="margin-bottom: 10px; font-weight: 600;">游戏模式</p>
+                <button class="btn btn-primary" onclick="startGame('vsAI')">人机对战</button>
+                <button class="btn btn-danger" onclick="startGame('vsPlayer')">玩家对战</button>
+            </div>
+            <div class="control-card">
+                <p style="margin-bottom: 10px; font-weight: 600;">游戏控制</p>
+                <button class="btn btn-secondary" onclick="restartGame()">重新开始</button>
+                <button class="btn btn-secondary" onclick="pauseGame()">暂停/继续</button>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <div class="game-board" id="gameBoard"></div>
+            
+            <div class="info-panel">
+                <h3>📊 游戏信息</h3>
+                <div class="info-item">
+                    <span class="info-label">玩家1生命</span>
+                    <span class="info-value" id="player1Lives">3</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">玩家1炸弹</span>
+                    <span class="info-value" id="player1Bombs">1</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">玩家1威力</span>
+                    <span class="info-value" id="player1Power">1</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">玩家2生命</span>
+                    <span class="info-value" id="player2Lives">3</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">玩家2炸弹</span>
+                    <span class="info-value" id="player2Bombs">1</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">玩家2威力</span>
+                    <span class="info-value" id="player2Power">1</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">游戏状态</span>
+                    <span class="info-value" id="gameStatus">等待开始</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-status" id="gameStatusPanel">
+            <p class="status-text" id="statusMessage">点击上方按钮开始游戏</p>
+        </div>
+
+        <div class="instructions">
+            <h3>🎮 操作说明</h3>
+            <ul>
+                <li><strong>玩家1：</strong> <span class="key-hint">W</span>上 <span class="key-hint">S</span>下 <span class="key-hint">A</span>左 <span class="key-hint">D</span>右 <span class="key-hint">空格</span>放炸弹</li>
+                <li><strong>玩家2：</strong> <span class="key-hint">↑</span>上 <span class="key-hint">↓</span>下 <span class="key-hint">←</span>左 <span class="key-hint">→</span>右 <span class="key-hint">Enter</span>放炸弹</li>
+                <li><strong>目标：</strong>放置炸弹消灭对方玩家</li>
+                <li><strong>道具：</strong> 💙 蓝色-增加炸弹数量 | ❤️ 红色-加强炸弹威力 | 💛 黄色-加快爆炸速度</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const GRID_SIZE = 13;
+        const CELL_TYPES = {
+            EMPTY: 0,
+            WALL: 1,
+            BRICK: 2,
+            PLAYER1: 3,
+            PLAYER2: 4,
+            BOMB: 5,
+            EXPLOSION: 6,
+            POWERUP_BOMB: 7,
+            POWERUP_POWER: 8,
+            POWERUP_SPEED: 9
+        };
+
+        let gameState = {
+            grid: [],
+            player1: { x: 1, y: 1, lives: 3, bombs: 1, maxBombs: 1, power: 1, bombSpeed: 3000 },
+            player2: { x: 11, y: 11, lives: 3, bombs: 1, maxBombs: 1, power: 1, bombSpeed: 3000 },
+            currentTurn: 1,
+            isPaused: false,
+            gameOver: false,
+            winner: null,
+            mode: 'vsAI',
+            bombs: [],
+            explosions: [],
+            powerups: []
+        };
+
+        function createLevel() {
+            let grid = [];
+            for (let y = 0; y < GRID_SIZE; y++) {
+                grid[y] = [];
+                for (let x = 0; x < GRID_SIZE; x++) {
+                    if (x === 0 || x === GRID_SIZE - 1 || y === 0 || y === GRID_SIZE - 1) {
+                        grid[y][x] = CELL_TYPES.WALL;
+                    } else if (x % 2 === 0 && y % 2 === 0) {
+                        grid[y][x] = CELL_TYPES.WALL;
+                    } else if (Math.random() < 0.3 && !(x === 1 && y === 1) && !(x === 11 && y === 11) && !(x === 1 && y === 11) && !(x === 11 && y === 1)) {
+                        grid[y][x] = CELL_TYPES.BRICK;
+                    } else {
+                        grid[y][x] = CELL_TYPES.EMPTY;
+                    }
+                }
+            }
+            return grid;
+        }
+
+        function renderBoard() {
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+
+            for (let y = 0; y < GRID_SIZE; y++) {
+                for (let x = 0; x < GRID_SIZE; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.dataset.x = x;
+                    cell.dataset.y = y;
+
+                    let cellType = gameState.grid[y][x];
+                    
+                    const hasBomb = gameState.bombs.find(b => b.x === x && b.y === y);
+                    const hasExplosion = gameState.explosions.find(e => e.x === x && e.y === y);
+                    const powerup = gameState.powerups.find(p => p.x === x && p.y === y);
+
+                    if (hasExplosion) {
+                        cellType = CELL_TYPES.EXPLOSION;
+                    } else if (hasBomb) {
+                        cellType = CELL_TYPES.BOMB;
+                    } else if (powerup) {
+                        cellType = CELL_TYPES[`POWERUP_${powerup.type.toUpperCase()}`];
+                    } else if (gameState.player1.x === x && gameState.player1.y === y) {
+                        cellType = CELL_TYPES.PLAYER1;
+                    } else if (gameState.player2.x === x && gameState.player2.y === y) {
+                        cellType = CELL_TYPES.PLAYER2;
+                    }
+
+                    switch (cellType) {
+                        case CELL_TYPES.WALL:
+                            cell.classList.add('wall');
+                            break;
+                        case CELL_TYPES.BRICK:
+                            cell.classList.add('brick');
+                            break;
+                        case CELL_TYPES.PLAYER1:
+                            cell.classList.add('player1');
+                            break;
+                        case CELL_TYPES.PLAYER2:
+                            cell.classList.add('player2');
+                            break;
+                        case CELL_TYPES.BOMB:
+                            cell.classList.add('bomb');
+                            break;
+                        case CELL_TYPES.EXPLOSION:
+                            cell.classList.add('explosion');
+                            break;
+                        case CELL_TYPES.POWERUP_BOMB:
+                            cell.classList.add('powerup', 'powerup-bomb');
+                            break;
+                        case CELL_TYPES.POWERUP_POWER:
+                            cell.classList.add('powerup', 'powerup-power');
+                            break;
+                        case CELL_TYPES.POWERUP_SPEED:
+                            cell.classList.add('powerup', 'powerup-speed');
+                            break;
+                        default:
+                            cell.classList.add('empty');
+                    }
+
+                    board.appendChild(cell);
+                }
+            }
+        }
+
+        function updateInfoPanel() {
+            document.getElementById('player1Lives').textContent = gameState.player1.lives;
+            document.getElementById('player1Bombs').textContent = gameState.player1.bombs;
+            document.getElementById('player1Power').textContent = gameState.player1.power;
+            document.getElementById('player2Lives').textContent = gameState.player2.lives;
+            document.getElementById('player2Bombs').textContent = gameState.player2.bombs;
+            document.getElementById('player2Power').textContent = gameState.player2.power;
+            document.getElementById('gameStatus').textContent = gameState.isPaused ? '暂停' : (gameState.gameOver ? '结束' : '进行中');
+        }
+
+        function updateStatusMessage(message, type = '') {
+            const statusMessage = document.getElementById('statusMessage');
+            statusMessage.textContent = message;
+            statusMessage.className = 'status-text';
+            if (type) statusMessage.classList.add(`status-${type}`);
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.querySelector('.theme-toggle');
+            if (body.dataset.theme === 'light') {
+                body.dataset.theme = 'dark';
+                themeToggle.textContent = '☀️';
+            } else {
+                body.dataset.theme = 'light';
+                themeToggle.textContent = '🌙';
+            }
+        }
+
+        function startGame(mode) {
+            gameState = {
+                grid: createLevel(),
+                player1: { x: 1, y: 1, lives: 3, bombs: 1, maxBombs: 1, power: 1, bombSpeed: 3000 },
+                player2: { x: 11, y: 11, lives: 3, bombs: 1, maxBombs: 1, power: 1, bombSpeed: 3000 },
+                currentTurn: 1,
+                isPaused: false,
+                gameOver: false,
+                winner: null,
+                mode: mode,
+                bombs: [],
+                explosions: [],
+                powerups: []
+            };
+            renderBoard();
+            updateInfoPanel();
+            updateStatusMessage(mode === 'vsAI' ? '🎮 人机对战模式 - 玩家1回合' : '🎮 玩家对战模式 - 玩家1回合');
+            
+            if (mode === 'vsAI') {
+                setTimeout(aiMove, 1000);
+            }
+        }
+
+        function restartGame() {
+            startGame(gameState.mode);
+        }
+
+        function pauseGame() {
+            gameState.isPaused = !gameState.isPaused;
+            updateInfoPanel();
+            updateStatusMessage(gameState.isPaused ? '⏸️ 游戏已暂停' : '▶️ 游戏继续');
+        }
+
+        function canMove(x, y) {
+            if (x < 0 || x >= GRID_SIZE || y < 0 || y >= GRID_SIZE) return false;
+            const cell = gameState.grid[y][x];
+            if (cell === CELL_TYPES.WALL || cell === CELL_TYPES.BRICK) return false;
+            if (gameState.bombs.some(b => b.x === x && b.y === y)) return false;
+            if (gameState.player1.x === x && gameState.player1.y === y) return false;
+            if (gameState.player2.x === x && gameState.player2.y === y) return false;
+            return true;
+        }
+
+        function movePlayer(playerNum, dx, dy) {
+            if (gameState.isPaused || gameState.gameOver) return;
+
+            const player = playerNum === 1 ? gameState.player1 : gameState.player2;
+            const newX = player.x + dx;
+            const newY = player.y + dy;
+
+            if (canMove(newX, newY)) {
+                player.x = newX;
+                player.y = newY;
+                checkPowerup(playerNum);
+                renderBoard();
+                
+                if (gameState.mode === 'vsAI' && playerNum === 1) {
+                    setTimeout(aiMove, 500);
+                }
+            }
+        }
+
+        function checkPowerup(playerNum) {
+            const player = playerNum === 1 ? gameState.player1 : gameState.player2;
+            const powerupIndex = gameState.powerups.findIndex(p => p.x === player.x && p.y === player.y);
+            if (powerupIndex !== -1) {
+                const powerup = gameState.powerups[powerupIndex];
+                gameState.powerups.splice(powerupIndex, 1);
+                
+                switch (powerup.type) {
+                    case 'bomb':
+                        player.maxBombs = Math.min(player.maxBombs + 1, 5);
+                        player.bombs = Math.min(player.bombs + 1, 5);
+                        break;
+                    case 'power':
+                        player.power = Math.min(player.power + 1, 5);
+                        break;
+                    case 'speed':
+                        player.bombSpeed = Math.max(player.bombSpeed - 300, 1000);
+                        break;
+                }
+                updateInfoPanel();
+            }
+        }
+
+        function placeBomb(playerNum) {
+            if (gameState.isPaused || gameState.gameOver) return;
+
+            const player = playerNum === 1 ? gameState.player1 : gameState.player2;
+            if (player.bombs <= 0) return;
+
+            const hasBomb = gameState.bombs.some(b => b.x === player.x && b.y === player.y);
+            if (hasBomb) return;
+
+            const bombX = player.x;
+            const bombY = player.y;
+            const bombPower = player.power;
+            const bombTimer = player.bombSpeed;
+            
+            gameState.bombs.push({
+                x: bombX,
+                y: bombY,
+                owner: playerNum,
+                power: bombPower,
+                timer: bombTimer
+            });
+            player.bombs--;
+            updateInfoPanel();
+            renderBoard();
+
+            setTimeout(() => {
+                explodeBomb(bombX, bombY, playerNum, bombPower);
+            }, bombTimer);
+
+            if (gameState.mode === 'vsAI' && playerNum === 1) {
+                setTimeout(aiMove, 500);
+            }
+        }
+
+        function explodeBomb(x, y, owner, power = 1, isChain = false) {
+            if (!isChain) {
+                const bombIndex = gameState.bombs.findIndex(b => b.x === x && b.y === y);
+                if (bombIndex === -1) return;
+                gameState.bombs.splice(bombIndex, 1);
+                
+                const player = owner === 1 ? gameState.player1 : gameState.player2;
+                player.bombs = Math.min(player.bombs + 1, player.maxBombs);
+            }
+
+            const explosions = [];
+            const directions = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
+            const chainBombs = [];
+
+            for (const [dx, dy] of directions) {
+                let ex = x + dx;
+                let ey = y + dy;
+                
+                for (let i = 0; i < power; i++) {
+                    if (ex < 0 || ex >= GRID_SIZE || ey < 0 || ey >= GRID_SIZE) break;
+                    
+                    const exists = gameState.explosions.some(e => e.x === ex && e.y === ey);
+                    if (!exists) {
+                        explosions.push({ x: ex, y: ey });
+                    }
+                    
+                    const hitBombIndex = gameState.bombs.findIndex(b => b.x === ex && b.y === ey);
+                    if (hitBombIndex !== -1) {
+                        const hitBomb = gameState.bombs[hitBombIndex];
+                        chainBombs.push({ x: ex, y: ey, owner: hitBomb.owner, power: hitBomb.power });
+                    }
+                    
+                    if (gameState.grid[ey][ex] === CELL_TYPES.WALL) break;
+                    
+                    if (gameState.grid[ey][ex] === CELL_TYPES.BRICK) {
+                        gameState.grid[ey][ex] = CELL_TYPES.EMPTY;
+                        if (Math.random() < 0.4) {
+                            const types = ['bomb', 'power', 'speed'];
+                            const randomType = types[Math.floor(Math.random() * types.length)];
+                            gameState.powerups.push({ x: ex, y: ey, type: randomType });
+                        }
+                        break;
+                    }
+                    
+                    ex += dx;
+                    ey += dy;
+                }
+            }
+
+            for (const chainBomb of chainBombs) {
+                const idx = gameState.bombs.findIndex(b => b.x === chainBomb.x && b.y === chainBomb.y);
+                if (idx !== -1) {
+                    gameState.bombs.splice(idx, 1);
+                    const chainPlayer = chainBomb.owner === 1 ? gameState.player1 : gameState.player2;
+                    chainPlayer.bombs = Math.min(chainPlayer.bombs + 1, chainPlayer.maxBombs);
+                }
+            }
+
+            gameState.explosions = [...gameState.explosions, ...explosions];
+            updateInfoPanel();
+            renderBoard();
+            
+            for (const chainBomb of chainBombs) {
+                setTimeout(() => {
+                    explodeBomb(chainBomb.x, chainBomb.y, chainBomb.owner, chainBomb.power, true);
+                }, 100);
+            }
+
+            checkExplosionHit();
+
+            if (!isChain) {
+                setTimeout(() => {
+                    gameState.explosions = [];
+                    renderBoard();
+                }, 500);
+            }
+        }
+
+        function checkExplosionHit() {
+            let player1Hit = false;
+            let player2Hit = false;
+
+            for (const exp of gameState.explosions) {
+                if (exp.x === gameState.player1.x && exp.y === gameState.player1.y) {
+                    player1Hit = true;
+                }
+                if (exp.x === gameState.player2.x && exp.y === gameState.player2.y) {
+                    player2Hit = true;
+                }
+            }
+
+            if (player1Hit) {
+                gameState.player1.lives--;
+                if (gameState.player1.lives <= 0) {
+                    endGame(2);
+                    return;
+                }
+                respawnPlayer(1);
+            }
+
+            if (player2Hit) {
+                gameState.player2.lives--;
+                if (gameState.player2.lives <= 0) {
+                    endGame(1);
+                    return;
+                }
+                respawnPlayer(2);
+            }
+
+            updateInfoPanel();
+        }
+
+        function respawnPlayer(playerNum) {
+            const player = playerNum === 1 ? gameState.player1 : gameState.player2;
+            player.x = playerNum === 1 ? 1 : 11;
+            player.y = playerNum === 1 ? 1 : 11;
+            player.bombs = player.maxBombs;
+            updateInfoPanel();
+        }
+
+        function endGame(winner) {
+            gameState.gameOver = true;
+            gameState.winner = winner;
+            updateInfoPanel();
+            updateStatusMessage(`🎉 玩家${winner}获胜！`, winner === 1 ? 'win' : 'lose');
+        }
+
+        function aiMove() {
+            if (gameState.isPaused || gameState.gameOver || gameState.currentTurn !== 2) return;
+
+            const ai = gameState.player2;
+            const player = gameState.player1;
+
+            let bestMove = null;
+            let bestScore = -Infinity;
+
+            const directions = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
+
+            for (const [dx, dy] of directions) {
+                const newX = ai.x + dx;
+                const newY = ai.y + dy;
+
+                if (!canMove(newX, newY)) continue;
+
+                let score = 0;
+
+                const distToPlayer = Math.abs(newX - player.x) + Math.abs(newY - player.y);
+                score -= distToPlayer * 2;
+
+                const hasBombNear = gameState.bombs.some(b => {
+                    const dist = Math.abs(b.x - newX) + Math.abs(b.y - newY);
+                    return dist <= 2;
+                });
+                if (hasBombNear) score -= 50;
+
+                const canPlaceBomb = gameState.bombs.filter(b => b.owner === 2).length < ai.maxBombs;
+                if (canPlaceBomb && dx === 0 && dy === 0) {
+                    const bombScore = calculateBombScore(newX, newY);
+                    score += bombScore;
+                }
+
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestMove = { dx, dy, placeBomb: dx === 0 && dy === 0 && canPlaceBomb };
+                }
+            }
+
+            if (bestMove) {
+                if (bestMove.dx !== 0 || bestMove.dy !== 0) {
+                    ai.x += bestMove.dx;
+                    ai.y += bestMove.dy;
+                    checkPowerup(2);
+                }
+                if (bestMove.placeBomb && ai.bombs > 0) {
+                    gameState.bombs.push({ x: ai.x, y: ai.y, owner: 2, timer: 3000 });
+                    ai.bombs--;
+                    setTimeout(() => explodeBomb(ai.x, ai.y, 2), 3000);
+                }
+            }
+
+            renderBoard();
+            updateInfoPanel();
+            gameState.currentTurn = 1;
+        }
+
+        function calculateBombScore(x, y) {
+            let score = 0;
+            const player = gameState.player1;
+
+            const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+            for (const [dx, dy] of directions) {
+                let ex = x + dx;
+                let ey = y + dy;
+                while (ex >= 0 && ex < GRID_SIZE && ey >= 0 && ey < GRID_SIZE) {
+                    if (gameState.grid[ey][ex] === CELL_TYPES.WALL) break;
+                    if (ex === player.x && ey === player.y) {
+                        score += 100;
+                        break;
+                    }
+                    if (gameState.grid[ey][ex] === CELL_TYPES.BRICK) {
+                        score += 10;
+                        break;
+                    }
+                    ex += dx;
+                    ey += dy;
+                }
+            }
+
+            return score;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (gameState.gameOver) return;
+
+            switch (e.key.toLowerCase()) {
+                case 'w':
+                    e.preventDefault();
+                    movePlayer(1, 0, -1);
+                    break;
+                case 's':
+                    e.preventDefault();
+                    movePlayer(1, 0, 1);
+                    break;
+                case 'a':
+                    e.preventDefault();
+                    movePlayer(1, -1, 0);
+                    break;
+                case 'd':
+                    e.preventDefault();
+                    movePlayer(1, 1, 0);
+                    break;
+                case ' ':
+                    e.preventDefault();
+                    placeBomb(1);
+                    break;
+                case 'arrowup':
+                    e.preventDefault();
+                    if (gameState.mode === 'vsPlayer') movePlayer(2, 0, -1);
+                    break;
+                case 'arrowdown':
+                    e.preventDefault();
+                    if (gameState.mode === 'vsPlayer') movePlayer(2, 0, 1);
+                    break;
+                case 'arrowleft':
+                    e.preventDefault();
+                    if (gameState.mode === 'vsPlayer') movePlayer(2, -1, 0);
+                    break;
+                case 'arrowright':
+                    e.preventDefault();
+                    if (gameState.mode === 'vsPlayer') movePlayer(2, 1, 0);
+                    break;
+                case 'enter':
+                    e.preventDefault();
+                    if (gameState.mode === 'vsPlayer') placeBomb(2);
+                    break;
+            }
+        });
+
+        startGame('vsAI');
+    </script>
+</body>
+</html>
