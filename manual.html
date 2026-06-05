@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCT-100 智能控制系统 - 使用说明书</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            color: #a0a0a0;
+            font-size: 1em;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: #00d4ff;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #00d4ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-icon {
+            font-size: 1.6em;
+        }
+
+        .card-subtitle {
+            font-size: 0.9em;
+            color: #a0a0a0;
+            margin-top: 4px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(0, 212, 255, 0.1);
+            color: #00d4ff;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 12px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85em;
+            color: #00d4ff;
+            border-left: 3px solid #00d4ff;
+        }
+
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .feature-card {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .feature-title {
+            font-size: 1em;
+            font-weight: 600;
+            color: #00d4ff;
+            margin-bottom: 6px;
+        }
+
+        .feature-desc {
+            font-size: 0.85em;
+            color: #a0a0a0;
+            line-height: 1.4;
+        }
+
+        .steps-list {
+            counter-reset: step;
+            margin-top: 15px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .step-number {
+            counter-increment: step;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1em;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 1em;
+            font-weight: 600;
+            color: #00d4ff;
+            margin-bottom: 3px;
+        }
+
+        .step-desc {
+            color: #a0a0a0;
+            font-size: 0.9em;
+        }
+
+        .panel-preview {
+            background: linear-gradient(145deg, #1e1e2e, #252538);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 15px;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .preview-title {
+            font-size: 1.1em;
+            color: #00d4ff;
+        }
+
+        .preview-status {
+            display: flex;
+            gap: 12px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .preview-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .preview-label {
+            font-size: 0.8em;
+            color: #a0a0a0;
+            margin-bottom: 8px;
+        }
+
+        .preview-value {
+            font-size: 2em;
+            font-weight: 700;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .preview-unit {
+            font-size: 0.9em;
+            color: #a0a0a0;
+        }
+
+        .control-section {
+            margin-top: 15px;
+        }
+
+        .control-title {
+            font-size: 1em;
+            color: #00d4ff;
+            margin-bottom: 12px;
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .control-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+        }
+
+        .control-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+        }
+
+        .switch {
+            position: relative;
+            width: 46px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #333;
+            transition: 0.4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        .priority-table {
+            font-size: 0.85em;
+        }
+
+        .priority-table td:first-child {
+            font-weight: 600;
+            color: #00d4ff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .nav-btn {
+                padding: 8px 14px;
+                font-size: 0.8em;
+            }
+
+            .preview-value {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PCT-100 智能控制系统</h1>
+            <p>基于 ESP32-C3 的环境监控与设备控制平台 · 实时监控温度、光照 · 远程控制灯光与风扇</p>
+        </header>
+
+        <div class="nav-bar">
+            <a href="#overview" class="nav-btn">产品概览</a>
+            <a href="#hardware" class="nav-btn">硬件参数</a>
+            <a href="#panel" class="nav-btn">监控面板</a>
+            <a href="#operation" class="nav-btn">按键操作</a>
+            <a href="#oled" class="nav-btn">OLED显示</a>
+            <a href="#mqtt" class="nav-btn">MQTT协议</a>
+            <a href="#auto" class="nav-btn">自动模式</a>
+        </div>
+
+        <div id="overview" class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">📋</span>
+                    产品概览
+                </div>
+            </div>
+            <p>PCT-100 智能控制系统是基于 ESP32-C3 开发板的环境监控与设备控制平台，集成温度传感器、光敏电阻、继电器控制等功能，支持 WiFi 联网和 MQTT 远程通信。</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌡️</div>
+                    <div class="feature-title">温度监控</div>
+                    <div class="feature-desc">DS18B20 高精度温度采集</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <div class="feature-title">光照检测</div>
+                    <div class="feature-desc">12位ADC光敏电阻采集</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔌</div>
+                    <div class="feature-title">继电器控制</div>
+                    <div class="feature-desc">灯光和风扇独立控制</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📡</div>
+                    <div class="feature-title">MQTT通信</div>
+                    <div class="feature-desc">支持远程监控与控制</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="hardware" class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">🔧</span>
+                    硬件参数
+                </div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>参数</th>
+                        <th>引脚</th>
+                        <th>说明</th>
+                    </tr>
+                    <tr>
+                        <td>主控</td>
+                        <td>ESP32-C3</td>
+                        <td>RISC-V 160MHz</td>
+                    </tr>
+                    <tr>
+                        <td>温度传感器</td>
+                        <td>GPIO10</td>
+                        <td>DS18B20 (OneWire)</td>
+                    </tr>
+                    <tr>
+                        <td>光敏电阻</td>
+                        <td>GPIO1 (ADC)</td>
+                        <td>12位ADC, 11dB衰减, 0~3100mV</td>
+                    </tr>
+                    <tr>
+                        <td>OLED 屏幕</td>
+                        <td>SDA=4, SCL=5</td>
+                        <td>SH1106 128×64, I2C</td>
+                    </tr>
+                    <tr>
+                        <td>WS2812 灯</td>
+                        <td>GPIO0</td>
+                        <td>万色 LED 状态指示</td>
+                    </tr>
+                    <tr>
+                        <td>按键1 (总闸)</td>
+                        <td>GPIO20</td>
+                        <td>按下=系统开启</td>
+                    </tr>
+                    <tr>
+                        <td>按键2 (控制)</td>
+                        <td>GPIO21</td>
+                        <td>短按切换继电器, 长按切换模式</td>
+                    </tr>
+                    <tr>
+                        <td>继电器1 (灯光)</td>
+                        <td>GPIO6</td>
+                        <td>USB1 控制</td>
+                    </tr>
+                    <tr>
+                        <td>继电器2 (风扇)</td>
+                        <td>GPIO7</td>
+                        <td>USB2 控制</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div id="panel" class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">🖥️</span>
+                    监控面板预览
+                </div>
+            </div>
+            <div class="panel-preview">
+                <div class="preview-header">
+                    <div class="preview-title">PCT-100-832</div>
+                    <div class="preview-status">
+                        <span class="status-dot"></span>
+                        <span style="color: #00ff88; font-size: 0.85em;">设备在线</span>
+                    </div>
+                </div>
+                <div class="preview-grid">
+                    <div class="preview-card">
+                        <div class="preview-label">温度</div>
+                        <div class="preview-value">25.3<span class="preview-unit">°C</span></div>
+                    </div>
+                    <div class="preview-card">
+                        <div class="preview-label">光照</div>
+                        <div class="preview-value">158.4<span class="preview-unit">lx</span></div>
+                    </div>
+                </div>
+                <div class="control-section">
+                    <div class="control-title">设备控制</div>
+                    <div class="control-grid">
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>💡</span>
+                                <span>灯光</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="control-item">
+                            <div class="control-label">
+                                <span>🌀</span>
+                                <span>风扇</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="operation" class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">⌨️</span>
+                    按键操作
+                </div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>操作</th>
+                        <th>按键</th>
+                        <th>功能</th>
+                    </tr>
+                    <tr>
+                        <td>系统开关</td>
+                        <td>KEY1 按下/松开</td>
+                        <td>总闸 ON/OFF（继电器开关，不影响 WiFi）</td>
+                    </tr>
+                    <tr>
+                        <td>切换模式</td>
+                        <td>KEY2 长按(1.5s)</td>
+                        <td>自动 ↔ 手动</td>
+                    </tr>
+                    <tr>
+                        <td>循环继电器</td>
+                        <td>KEY2 短按</td>
+                        <td>手动模式下: 全关→灯光→风扇→全开→循环</td>
+                    </tr>
+                    <tr>
+                        <td>清除WiFi</td>
+                        <td>按住 KEY2 10s</td>
+                        <td>清除已保存WiFi凭据</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div id="oled" class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">📺</span>
+                    OLED 屏幕显示
+                </div>
+            </div>
+            <div class="code-block">
+<pre> 自动 W+ M+ 闸:ON
+ 光照:158.4/256.5lx
+ 温度:25.5/30.0°C
+ 灯光:ON    风扇:OFF</pre>
+            </div>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>符号</th>
+                        <th>含义</th>
+                    </tr>
+                    <tr>
+                        <td>W+</td>
+                        <td>WiFi 已连接</td>
+                    </tr>
+                    <tr>
+                        <td>W-</td>
+                        <td>WiFi 断开</td>
+                    </tr>
+                    <tr>
+                        <td>M+</td>
+                        <td>MQTT 已连接</td>
+                    </tr>
+                    <tr>
+                        <td>M-</td>
+                        <td>MQTT 断开</td>
+                    </tr>
+                    <tr>
+                        <td>闸:ON</td>
+                        <td>总闸闭合</td>
+                    </tr>
+                    <tr>
+                        <td>闸:OFF</td>
+                        <td>总闸断开</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">💫</span>
+                    WS2812 LED 报警指示
+                </div>
+            </div>
+            <p style="font-size: 0.9em; color: #a0a0a0; margin-bottom: 15px;">按优先级从高到低，高优先级覆盖低优先级：</p>
+            <div class="table-container">
+                <table class="priority-table">
+                    <tr>
+                        <td>1</td>
+                        <td>🔴 严重警报</td>
+                        <td>灯光+风扇同时开启</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>🔴 光照越界</td>
+                        <td>仅灯光亮</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>🔴 温度越界</td>
+                        <td>仅风扇转</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>🔴🟢 WiFi 未连接</td>
+                        <td>WiFi 离线</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>🔵 MQTT 未连接</td>
+                        <td>WiFi 正常但 MQTT 离线</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>🟢 全部正常</td>
+                        <td>无异常</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">📶</span>
+                    WiFi 联网
+                </div>
+            </div>
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Flash 保存凭据</div>
+                        <div class="step-desc">直接连接（高级：免操作）</div>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">硬编码凭据</div>
+                        <div class="step-desc">编辑 wifi_defs.h 配置 WiFi SSID 和密码</div>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">串口扫描选网</div>
+                        <div class="step-desc">串口命令手动配网</div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 15px;">
+                <p style="font-size: 0.9em; color: #00d4ff; margin-bottom: 8px;">硬编码凭据示例：</p>
+                <div class="code-block">
+#define WIFI_SSID     "你的WiFi名"
+#define WIFI_PASSWORD "你的WiFi密码"
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">🔌</span>
+                    串口命令
+                </div>
+                <div class="card-subtitle">波特率: 115200</div>
+            </div>
+            <h3 style="color: #00d4ff; margin: 15px 0 10px; font-size: 1em;">WiFi 命令（单字符）</h3>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>命令</th>
+                        <th>功能</th>
+                    </tr>
+                    <tr>
+                        <td><code>c</code></td>
+                        <td>清除已保存的 WiFi 凭据</td>
+                    </tr>
+                    <tr>
+                        <td><code>s</code></td>
+                        <td>扫描周边 WiFi 网络并串口选择配网</td>
+                    </tr>
+                    <tr>
+                        <td><code>o</code></td>
+                        <td>开启 WiFi 连接</td>
+                    </tr>
+                    <tr>
+                        <td><code>f</code></td>
+                        <td>关闭 WiFi 连接</td>
+                    </tr>
+                    <tr>
+                        <td><code>h</code></td>
+                        <td>显示帮助</td>
+                    </tr>
+                </table>
+            </div>
+            <h3 style="color: #00d4ff; margin: 15px 0 10px; font-size: 1em;">MQTT 配置命令</h3>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>命令</th>
+                        <th>示例</th>
+                        <th>功能</th>
+                    </tr>
+                    <tr>
+                        <td>mip=主机</td>
+                        <td><code>mip=47.98.170.180</code></td>
+                        <td>设置 MQTT 服务器 IP</td>
+                    </tr>
+                    <tr>
+                        <td>mport=端口</td>
+                        <td><code>mport=1883</code></td>
+                        <td>设置 MQTT 端口</td>
+                    </tr>
+                    <tr>
+                        <td>muser=用户名</td>
+                        <td><code>muser=admin</code></td>
+                        <td>设置 MQTT 用户名</td>
+                    </tr>
+                    <tr>
+                        <td>mpass=密码</td>
+                        <td><code>mpass=123456</code></td>
+                        <td>设置 MQTT 密码</td>
+                    </tr>
+                    <tr>
+                        <td>mid=设备ID</td>
+                        <td><code>mid=PCT_100_832</code></td>
+                        <td>设置设备 ID</td>
+                    </tr>
+                    <tr>
+                        <td>mshow</td>
+                        <td></td>
+                        <td>查看当前 MQTT 全部配置</td>
+                    </tr>
+                    <tr>
+                        <td>msave</td>
+                        <td></td>
+                        <td>将当前配置保存到 Flash</td>
+                    </tr>
+                    <tr>
+                        <td>mreconn</td>
+                        <td></td>
+                        <td>用最新配置重新连接 MQTT</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div id="mqtt" class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">📡</span>
+                    MQTT 通信协议
+                </div>
+            </div>
+            <h3 style="color: #00d4ff; margin: 15px 0 10px; font-size: 1em;">服务器配置</h3>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>参数</th>
+                        <th>值</th>
+                    </tr>
+                    <tr>
+                        <td>TCP</td>
+                        <td>47.98.170.180:8081</td>
+                    </tr>
+                    <tr>
+                        <td>协议</td>
+                        <td>MQTT 3.1.1</td>
+                    </tr>
+                    <tr>
+                        <td>用户名</td>
+                        <td>dzdx_emqx</td>
+                    </tr>
+                    <tr>
+                        <td>密码</td>
+                        <td>Jp4!sQ7$</td>
+                    </tr>
+                </table>
+            </div>
+            <h3 style="color: #00d4ff; margin: 15px 0 10px; font-size: 1em;">Topic 定义</h3>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>方向</th>
+                        <th>Topic</th>
+                        <th>说明</th>
+                    </tr>
+                    <tr>
+                        <td>设备→服务器</td>
+                        <td><code>chemctrl/{device_id}/status</code></td>
+                        <td>每 5 秒自动上报</td>
+                    </tr>
+                    <tr>
+                        <td>服务器→设备</td>
+                        <td><code>chemctrl/{device_id}/command</code></td>
+                        <td>远程控制命令</td>
+                    </tr>
+                </table>
+            </div>
+            <h3 style="color: #00d4ff; margin: 15px 0 10px; font-size: 1em;">上报数据格式</h3>
+            <div class="code-block">
+{
+  "temperature": 25.3,       // 温度 (°C)
+  "light": 1000,             // 光敏电压 (mV)
+  "mode": "auto",            // 模式: auto / manual
+  "key1_lock": true,         // 总闸状态
+  "relay3": false,           // 灯光: true=开 false=关
+  "relay4": true,            // 风扇: true=开 false=关
+  "temp_threshold": 30.0,    // 温度阈值
+  "light_threshold": 1000    // 光照阈值
+}
+            </div>
+            <h3 style="color: #00d4ff; margin: 15px 0 10px; font-size: 1em;">远程控制命令</h3>
+            <div class="code-block">
+// 控制继电器
+{"cmd": "set_relay", "relay": 3, "value": true}   // 开灯
+{"cmd": "set_relay", "relay": 4, "value": false}  // 关风扇
+
+// 切换模式
+{"cmd": "set_mode", "mode": "auto"}
+{"cmd": "set_mode", "mode": "manual"}
+
+// 设置阈值
+{"cmd": "set_threshold", "temp": 40.0}
+{"cmd": "set_threshold", "light": 800}
+
+// 查询状态
+{"cmd": "get_status"}
+
+// 远程重启
+{"cmd": "reboot"}
+            </div>
+        </div>
+
+        <div id="auto" class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">🤖</span>
+                    自动模式逻辑
+                </div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>条件</th>
+                        <th>动作</th>
+                    </tr>
+                    <tr>
+                        <td>温度 ≥ 30.0°C</td>
+                        <td>开风扇</td>
+                    </tr>
+                    <tr>
+                        <td>温度 ≤ 30.0°C</td>
+                        <td>关风扇</td>
+                    </tr>
+                    <tr>
+                        <td>光照 ≤ 1000mV</td>
+                        <td>关灯（环境够亮）</td>
+                    </tr>
+                    <tr>
+                        <td>光照 ≥ 1000mV</td>
+                        <td>开灯（环境暗）</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">📐</span>
+                    光照换算公式
+                </div>
+            </div>
+            <div class="code-block">
+raw = mV × 4095 / 3100        (mV → 12-bit ADC)
+inv = 4095 - raw               (反相: 暗→0, 亮→4095)
+lux = inv² / 30000             (近似照度)
+            </div>
+        </div>
+
+        <footer>
+            <p>PCT-100 智能控制系统 使用说明书 v1.0</p>
+            <p style="margin-top: 8px; color: #555;">基于 ESP32-C3 · MQTT 3.1.1 · 深色主题设计</p>
+        </footer>
+    </div>
+
+    <script>
+        document.querySelectorAll('.nav-btn').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
