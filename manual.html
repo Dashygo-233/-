@@ -434,6 +434,7 @@
             <a href="#thread" class="nav-btn">线程架构</a>
             <a href="#mqtt" class="nav-btn">MQTT协议</a>
             <a href="#auto" class="nav-btn">自动模式</a>
+            <a href="#formula" class="nav-btn">换算公式</a>
         </div>
 
         <div id="hardware" class="card">
@@ -1030,8 +1031,15 @@ npm start</pre>
                     </tr>
                 </table>
             </div>
+        </div>
 
-            <h3 style="color: #00d4ff; margin: 20px 0 15px;">光照换算公式</h3>
+        <div id="formula" class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">📐</span>
+                    十一、光照换算公式
+                </div>
+            </div>
             <div class="code-block">
 <pre>raw = mV × 4095 / 3100        (mV → 12-bit ADC)
 inv = 4095 - raw               (反相: 暗→0, 亮→4095)
