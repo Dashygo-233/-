@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PCT-100 智能控制系统 - 使用说明书</title>
+    <title>PCT-100 智能控制系统 - 使用说明</title>
     <style>
         * {
             margin: 0;
@@ -17,7 +17,7 @@
             min-height: 100vh;
             color: #e0e0e0;
             padding: 20px;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         .container {
@@ -57,16 +57,23 @@
             gap: 8px;
             margin-bottom: 30px;
             flex-wrap: wrap;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: rgba(15, 15, 26, 0.9);
+            padding: 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
         }
 
         .nav-btn {
-            padding: 10px 20px;
+            padding: 8px 16px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 20px;
             color: #e0e0e0;
             text-decoration: none;
-            font-size: 0.9em;
+            font-size: 0.85em;
             transition: all 0.3s ease;
         }
 
@@ -80,7 +87,7 @@
             border-radius: 15px;
             padding: 25px;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
@@ -96,22 +103,16 @@
         }
 
         .card-title {
-            font-size: 1.4em;
+            font-size: 1.5em;
             font-weight: 600;
             color: #00d4ff;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .card-icon {
             font-size: 1.6em;
-        }
-
-        .card-subtitle {
-            font-size: 0.9em;
-            color: #a0a0a0;
-            margin-top: 4px;
         }
 
         .table-container {
@@ -126,7 +127,7 @@
         }
 
         th, td {
-            padding: 10px 12px;
+            padding: 12px 15px;
             text-align: left;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
@@ -191,50 +192,6 @@
             line-height: 1.4;
         }
 
-        .steps-list {
-            counter-reset: step;
-            margin-top: 15px;
-        }
-
-        .step-item {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 15px;
-            padding: 15px;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 10px;
-        }
-
-        .step-number {
-            counter-increment: step;
-            width: 30px;
-            height: 30px;
-            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 1em;
-            flex-shrink: 0;
-        }
-
-        .step-content {
-            flex: 1;
-        }
-
-        .step-title {
-            font-size: 1em;
-            font-weight: 600;
-            color: #00d4ff;
-            margin-bottom: 3px;
-        }
-
-        .step-desc {
-            color: #a0a0a0;
-            font-size: 0.9em;
-        }
-
         .panel-preview {
             background: linear-gradient(145deg, #1e1e2e, #252538);
             border-radius: 12px;
@@ -294,7 +251,7 @@
         }
 
         .preview-value {
-            font-size: 2em;
+            font-size: 1.8em;
             font-weight: 700;
             background: linear-gradient(90deg, #00d4ff, #7b2cbf);
             -webkit-background-clip: text;
@@ -383,13 +340,51 @@
             transform: translateX(22px);
         }
 
-        .priority-table {
+        .thread-diagram {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+            font-family: 'Consolas', monospace;
             font-size: 0.85em;
         }
 
-        .priority-table td:first-child {
-            font-weight: 600;
+        .thread-line {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .thread-name {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .thread-sub {
+            color: #a0a0a0;
+            margin-left: 20px;
+        }
+
+        .highlight {
             color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .warning {
+            background: rgba(255, 107, 107, 0.2);
+            border-left: 3px solid #ff6b6b;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 15px;
+        }
+
+        .info {
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 3px solid #00d4ff;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 15px;
         }
 
         footer {
@@ -408,12 +403,16 @@
             }
 
             .nav-btn {
-                padding: 8px 14px;
-                font-size: 0.8em;
+                padding: 6px 12px;
+                font-size: 0.75em;
             }
 
             .preview-value {
-                font-size: 1.5em;
+                font-size: 1.4em;
+            }
+
+            .thread-diagram {
+                font-size: 0.75em;
             }
         }
     </style>
@@ -422,56 +421,26 @@
     <div class="container">
         <header>
             <h1>PCT-100 智能控制系统</h1>
-            <p>基于 ESP32-C3 的环境监控与设备控制平台 · 实时监控温度、光照 · 远程控制灯光与风扇</p>
+            <p>基于 ESP32-C3 的环境监控与设备控制平台 · 使用说明</p>
         </header>
 
         <div class="nav-bar">
-            <a href="#overview" class="nav-btn">产品概览</a>
             <a href="#hardware" class="nav-btn">硬件参数</a>
-            <a href="#panel" class="nav-btn">监控面板</a>
             <a href="#operation" class="nav-btn">按键操作</a>
             <a href="#oled" class="nav-btn">OLED显示</a>
+            <a href="#led" class="nav-btn">LED指示</a>
+            <a href="#wifi" class="nav-btn">WiFi联网</a>
+            <a href="#serial" class="nav-btn">串口命令</a>
+            <a href="#thread" class="nav-btn">线程架构</a>
             <a href="#mqtt" class="nav-btn">MQTT协议</a>
             <a href="#auto" class="nav-btn">自动模式</a>
-        </div>
-
-        <div id="overview" class="card">
-            <div class="card-header">
-                <div class="card-title">
-                    <span class="card-icon">📋</span>
-                    产品概览
-                </div>
-            </div>
-            <p>PCT-100 智能控制系统是基于 ESP32-C3 开发板的环境监控与设备控制平台，集成温度传感器、光敏电阻、继电器控制等功能，支持 WiFi 联网和 MQTT 远程通信。</p>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🌡️</div>
-                    <div class="feature-title">温度监控</div>
-                    <div class="feature-desc">DS18B20 高精度温度采集</div>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">💡</div>
-                    <div class="feature-title">光照检测</div>
-                    <div class="feature-desc">12位ADC光敏电阻采集</div>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔌</div>
-                    <div class="feature-title">继电器控制</div>
-                    <div class="feature-desc">灯光和风扇独立控制</div>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📡</div>
-                    <div class="feature-title">MQTT通信</div>
-                    <div class="feature-desc">支持远程监控与控制</div>
-                </div>
-            </div>
         </div>
 
         <div id="hardware" class="card">
             <div class="card-header">
                 <div class="card-title">
                     <span class="card-icon">🔧</span>
-                    硬件参数
+                    一、硬件参数
                 </div>
             </div>
             <div class="table-container">
@@ -530,64 +499,11 @@
             </div>
         </div>
 
-        <div id="panel" class="card">
-            <div class="card-header">
-                <div class="card-title">
-                    <span class="card-icon">🖥️</span>
-                    监控面板预览
-                </div>
-            </div>
-            <div class="panel-preview">
-                <div class="preview-header">
-                    <div class="preview-title">PCT-100-832</div>
-                    <div class="preview-status">
-                        <span class="status-dot"></span>
-                        <span style="color: #00ff88; font-size: 0.85em;">设备在线</span>
-                    </div>
-                </div>
-                <div class="preview-grid">
-                    <div class="preview-card">
-                        <div class="preview-label">温度</div>
-                        <div class="preview-value">25.3<span class="preview-unit">°C</span></div>
-                    </div>
-                    <div class="preview-card">
-                        <div class="preview-label">光照</div>
-                        <div class="preview-value">158.4<span class="preview-unit">lx</span></div>
-                    </div>
-                </div>
-                <div class="control-section">
-                    <div class="control-title">设备控制</div>
-                    <div class="control-grid">
-                        <div class="control-item">
-                            <div class="control-label">
-                                <span>💡</span>
-                                <span>灯光</span>
-                            </div>
-                            <label class="switch">
-                                <input type="checkbox">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                        <div class="control-item">
-                            <div class="control-label">
-                                <span>🌀</span>
-                                <span>风扇</span>
-                            </div>
-                            <label class="switch">
-                                <input type="checkbox" checked>
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div id="operation" class="card">
             <div class="card-header">
                 <div class="card-title">
                     <span class="card-icon">⌨️</span>
-                    按键操作
+                    二、按键操作
                 </div>
             </div>
             <div class="table-container">
@@ -615,7 +531,7 @@
                     <tr>
                         <td>清除WiFi</td>
                         <td>按住 KEY2 10s</td>
-                        <td>清除已保存WiFi凭据</td>
+                        <td>清除已保存WiFi凭据（待实现）</td>
                     </tr>
                 </table>
             </div>
@@ -625,7 +541,7 @@
             <div class="card-header">
                 <div class="card-title">
                     <span class="card-icon">📺</span>
-                    OLED 屏幕显示
+                    三、OLED 屏幕显示
                 </div>
             </div>
             <div class="code-block">
@@ -668,98 +584,107 @@
             </div>
         </div>
 
-        <div class="card">
+        <div id="led" class="card">
             <div class="card-header">
                 <div class="card-title">
                     <span class="card-icon">💫</span>
-                    WS2812 LED 报警指示
+                    四、WS2812 LED 报警指示
                 </div>
             </div>
-            <p style="font-size: 0.9em; color: #a0a0a0; margin-bottom: 15px;">按优先级从高到低，高优先级覆盖低优先级：</p>
+            <p style="color: #a0a0a0; margin-bottom: 15px;">
+                按优先级从高到低，高优先级覆盖低优先级：
+            </p>
             <div class="table-container">
-                <table class="priority-table">
+                <table>
+                    <tr>
+                        <th>优先级</th>
+                        <th>状态</th>
+                        <th>触发条件</th>
+                        <th>图案</th>
+                    </tr>
                     <tr>
                         <td>1</td>
                         <td>🔴 严重警报</td>
                         <td>灯光+风扇同时开启</td>
+                        <td>R100灭50 R100灭50 G100灭50 G100灭50 B100灭50 B100灭350</td>
                     </tr>
                     <tr>
                         <td>2</td>
                         <td>🔴 光照越界</td>
                         <td>仅灯光亮</td>
+                        <td>R300灭200 G300灭200 B300灭200</td>
                     </tr>
                     <tr>
                         <td>3</td>
                         <td>🔴 温度越界</td>
                         <td>仅风扇转</td>
+                        <td>R500 G500 B500 灭700</td>
                     </tr>
                     <tr>
                         <td>4</td>
                         <td>🔴🟢 WiFi 未连接</td>
                         <td>WiFi 离线</td>
+                        <td>红200ms 绿200ms 灭500ms</td>
                     </tr>
                     <tr>
                         <td>5</td>
                         <td>🔵 MQTT 未连接</td>
                         <td>WiFi 正常但 MQTT 离线</td>
+                        <td>红→绿 渐变500ms, 绿→灭 渐变500ms, 灭→蓝 渐变500ms, 蓝→灭 渐变500ms</td>
                     </tr>
                     <tr>
                         <td>6</td>
                         <td>🟢 全部正常</td>
                         <td>无异常</td>
+                        <td>灭→红→绿→蓝→灭 4秒彩虹呼吸渐变 + 200ms灭</td>
                     </tr>
                 </table>
             </div>
         </div>
 
-        <div class="card">
+        <div id="wifi" class="card">
             <div class="card-header">
                 <div class="card-title">
-                    <span class="card-icon">📶</span>
-                    WiFi 联网
+                    <span class="card-icon">📡</span>
+                    五、WiFi 联网
                 </div>
             </div>
-            <div class="steps-list">
-                <div class="step-item">
-                    <div class="step-number">1</div>
-                    <div class="step-content">
-                        <div class="step-title">Flash 保存凭据</div>
-                        <div class="step-desc">直接连接（高级：免操作）</div>
-                    </div>
-                </div>
-                <div class="step-item">
-                    <div class="step-number">2</div>
-                    <div class="step-content">
-                        <div class="step-title">硬编码凭据</div>
-                        <div class="step-desc">编辑 wifi_defs.h 配置 WiFi SSID 和密码</div>
-                    </div>
-                </div>
-                <div class="step-item">
-                    <div class="step-number">3</div>
-                    <div class="step-content">
-                        <div class="step-title">串口扫描选网</div>
-                        <div class="step-desc">串口命令手动配网</div>
-                    </div>
-                </div>
+            
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">三级联网策略</h3>
+            <ol style="color: #a0a0a0; margin-left: 20px; line-height: 2;">
+                <li><span class="highlight">Flash 保存凭据</span> → 直接连（高级：免操作）</li>
+                <li><span class="highlight">硬编码凭据</span> → 尝试连（初级：改 wifi_defs.h）</li>
+                <li><span class="highlight">串口扫描选网</span> → 手动配网（升级：交互）</li>
+            </ol>
+
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">硬编码凭据</h3>
+            <p style="color: #a0a0a0; margin-bottom: 10px;">编辑 <code style="background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px;">wifi_defs.h</code>:</p>
+            <div class="code-block">
+<pre>#define WIFI_SSID     "你的WiFi名"
+#define WIFI_PASSWORD "你的WiFi密码"</pre>
             </div>
-            <div style="margin-top: 15px;">
-                <p style="font-size: 0.9em; color: #00d4ff; margin-bottom: 8px;">硬编码凭据示例：</p>
-                <div class="code-block">
-#define WIFI_SSID     "你的WiFi名"
-#define WIFI_PASSWORD "你的WiFi密码"
-                </div>
-            </div>
+
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">断网重连</h3>
+            <p style="color: #a0a0a0;">由<span class="highlight">线程1</span>自动维护：</p>
+            <ul style="color: #a0a0a0; margin-left: 20px; margin-top: 10px; line-height: 2;">
+                <li>WiFi 掉线 → 100ms 周期自动重连</li>
+                <li>MQTT 掉线 → 10s 重试</li>
+                <li>WiFi 独立于总闸，仅受串口命令或掉线影响</li>
+            </ul>
         </div>
 
-        <div class="card">
+        <div id="serial" class="card">
             <div class="card-header">
                 <div class="card-title">
                     <span class="card-icon">🔌</span>
-                    串口命令
+                    六、串口命令
                 </div>
-                <div class="card-subtitle">波特率: 115200</div>
             </div>
-            <h3 style="color: #00d4ff; margin: 15px 0 10px; font-size: 1em;">WiFi 命令（单字符）</h3>
+            <div class="info">
+                <strong>波特率: 115200</strong> · 输入 <code>help</code> 随时查看完整命令列表
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">WiFi 命令</h3>
             <div class="table-container">
                 <table>
                     <tr>
@@ -772,23 +697,20 @@
                     </tr>
                     <tr>
                         <td><code>s</code></td>
-                        <td>扫描周边 WiFi 网络并串口选择配网</td>
+                        <td>扫描周边网络并串口选择配网</td>
                     </tr>
                     <tr>
                         <td><code>o</code></td>
-                        <td>开启 WiFi 连接</td>
+                        <td>开启/重连 WiFi</td>
                     </tr>
                     <tr>
                         <td><code>f</code></td>
-                        <td>关闭 WiFi 连接</td>
-                    </tr>
-                    <tr>
-                        <td><code>h</code></td>
-                        <td>显示帮助</td>
+                        <td>关闭 WiFi</td>
                     </tr>
                 </table>
             </div>
-            <h3 style="color: #00d4ff; margin: 15px 0 10px; font-size: 1em;">MQTT 配置命令</h3>
+
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">MQTT 配置命令</h3>
             <div class="table-container">
                 <table>
                     <tr>
@@ -797,57 +719,191 @@
                         <th>功能</th>
                     </tr>
                     <tr>
-                        <td>mip=主机</td>
-                        <td><code>mip=47.98.170.180</code></td>
-                        <td>设置 MQTT 服务器 IP</td>
+                        <td><code>mqtt</code></td>
+                        <td>-</td>
+                        <td>显示当前 MQTT 全部配置</td>
                     </tr>
                     <tr>
-                        <td>mport=端口</td>
-                        <td><code>mport=1883</code></td>
-                        <td>设置 MQTT 端口</td>
+                        <td><code>mqtt set</code></td>
+                        <td><code>mqtt set 47.98.170.180 8081 dzdx_emqx Jp4!sQ7$ PCT_100_001</code></td>
+                        <td>一键设置全部</td>
                     </tr>
                     <tr>
-                        <td>muser=用户名</td>
-                        <td><code>muser=admin</code></td>
-                        <td>设置 MQTT 用户名</td>
+                        <td><code>mqtt host</code></td>
+                        <td><code>mqtt host 192.168.1.100</code></td>
+                        <td>设置服务器 IP</td>
                     </tr>
                     <tr>
-                        <td>mpass=密码</td>
-                        <td><code>mpass=123456</code></td>
-                        <td>设置 MQTT 密码</td>
+                        <td><code>mqtt port</code></td>
+                        <td><code>mqtt port 1883</code></td>
+                        <td>设置端口</td>
                     </tr>
                     <tr>
-                        <td>mid=设备ID</td>
-                        <td><code>mid=PCT_100_832</code></td>
-                        <td>设置设备 ID</td>
+                        <td><code>mqtt user</code></td>
+                        <td><code>mqtt user admin</code></td>
+                        <td>设置用户名</td>
                     </tr>
                     <tr>
-                        <td>mshow</td>
-                        <td></td>
-                        <td>查看当前 MQTT 全部配置</td>
+                        <td><code>mqtt pass</code></td>
+                        <td><code>mqtt pass 123456</code></td>
+                        <td>设置密码</td>
                     </tr>
                     <tr>
-                        <td>msave</td>
-                        <td></td>
-                        <td>将当前配置保存到 Flash</td>
+                        <td><code>mqtt id</code></td>
+                        <td><code>mqtt id PCT_100_832</code></td>
+                        <td>设置设备 ID（Topic 同步更新）</td>
                     </tr>
                     <tr>
-                        <td>mreconn</td>
-                        <td></td>
-                        <td>用最新配置重新连接 MQTT</td>
+                        <td><code>mqtt save</code></td>
+                        <td>-</td>
+                        <td>保存到 Flash</td>
+                    </tr>
+                    <tr>
+                        <td><code>mqtt reconnect</code></td>
+                        <td>-</td>
+                        <td>用新配置重连</td>
+                    </tr>
+                    <tr>
+                        <td><code>mqtt reset</code></td>
+                        <td>-</td>
+                        <td>恢复默认配置</td>
+                    </tr>
+                    <tr>
+                        <td><code>status</code></td>
+                        <td>-</td>
+                        <td>立即上报一次 MQTT 状态</td>
                     </tr>
                 </table>
             </div>
+
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">修改 MQTT 配置示例</h3>
+            <div class="code-block">
+<pre>> mqtt set 47.98.170.180 8081 dzdx_emqx Jp4!sQ7$ PCT_100_832
+── MQTT 当前配置 ──
+  host: 47.98.170.180
+  port: 8081
+  user: dzdx_emqx
+  pass: Jp4!sQ7$
+  id  : PCT_100_832
+MQTT 配置已保存到 Flash
+
+> mqtt id PCT_100_999
+id → PCT_100_999
+
+> mqtt save
+MQTT 配置已保存到 Flash
+
+> mqtt reconnect
+MQTT 重新连接...</pre>
+            </div>
+        </div>
+
+        <div id="thread" class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">⚙️</span>
+                    七、线程架构
+                </div>
+            </div>
+            <p style="color: #a0a0a0; margin-bottom: 15px;">
+                ESP32-C3 双核三线程，优先级保证紧急任务优先执行：
+            </p>
+
+            <div class="thread-diagram">
+                <div class="thread-line">
+                    <span class="thread-name">主线 (loop)</span> <span style="color: #ff6b6b;">优先级 高</span> 传感器/继电器/按键/OLED
+                    <div class="thread-sub">├─ 温度+光照采集 → <span class="highlight">立即</span></div>
+                    <div class="thread-sub">├─ 风扇/灯光继电器 → <span class="highlight">立即（阈值触发最优先）</span></div>
+                    <div class="thread-sub">├─ 按键消抖+响应 → <span class="highlight">立即</span></div>
+                    <div class="thread-sub">├─ MQTT 回调接收 → 订阅消息在此处理</div>
+                    <div class="thread-sub">└─ OLED 刷新 → 300ms</div>
+                </div>
+                <div class="thread-line">
+                    <span class="thread-name">线程1 WiFi_MQTT_Task</span> <span style="color: #ff6b6b;">优先级 1</span> WiFi维护+MQTT
+                    <div class="thread-sub">├─ MQTT 连接维护 → 10s 重试</div>
+                    <div class="thread-sub">├─ 发布队列处理 → 即时</div>
+                    <div class="thread-sub">└─ 定时状态上报 → 5s</div>
+                </div>
+                <div class="thread-line">
+                    <span class="thread-name">线程2 Led_Color_Task</span> <span style="color: #ff6b6b;">优先级 1</span> 低优先级：LED 报警灯
+                    <div class="thread-sub">└─ LED 动画刷新 → 10ms 周期</div>
+                </div>
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">发布触发</h3>
+            <p style="color: #a0a0a0; margin-bottom: 10px;">
+                除 5 秒定时外，以下事件即时触发上报：
+            </p>
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>事件</th>
+                        <th>触发</th>
+                    </tr>
+                    <tr>
+                        <td>温度/光照越界导致继电器变化</td>
+                        <td><code>PUB_RELAY_CHANGE</code></td>
+                    </tr>
+                    <tr>
+                        <td>按键切换自动/手动模式</td>
+                        <td><code>PUB_MODE_CHANGE</code></td>
+                    </tr>
+                    <tr>
+                        <td>手动模式切换继电器</td>
+                        <td><code>PUB_RELAY_CHANGE</code></td>
+                    </tr>
+                    <tr>
+                        <td>远程 get_status 查询</td>
+                        <td><code>PUB_GET_STATUS</code></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="info" style="margin-top: 15px;">
+                所有 MQTT 发布统一在<span class="highlight">线程1</span>中执行，不阻塞主循环
+            </div>
+        </div>
+
+        <div id="pc" class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="card-icon">💻</span>
+                    八、PC 控制终端
+                </div>
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 15px 0;">启动</h3>
+            <div class="code-block">
+<pre>cd pc
+npm start</pre>
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">打包为 EXE</h3>
+            <div class="code-block">
+<pre>npm run dist          # 输出 dist/PCT-100 过程控制终端 x.x.x.exe</pre>
+            </div>
+
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">界面功能</h3>
+            <ul style="color: #a0a0a0; margin-left: 20px; line-height: 2;">
+                <li><strong>顶栏</strong>：MQTT 配置（Host/Port/User/Pass/ID）+ 连接/断开按钮 + 状态灯</li>
+                <li><strong>温度卡片</strong>：实时温度 + 阈值</li>
+                <li><strong>光照卡片</strong>：实时照度 (lux) + 阈值（自动换算）</li>
+                <li><strong>模式控制</strong>：自动/手动分段按钮</li>
+                <li><strong>继电器控制</strong>：灯光/风扇独立开关</li>
+                <li><strong>阈值设置</strong>：温度 °C + 光照 mV</li>
+                <li><strong>系统操作</strong>：刷新状态 + 远程重启</li>
+                <li><strong>底栏日志</strong>：所有操作记录</li>
+            </ul>
         </div>
 
         <div id="mqtt" class="card">
             <div class="card-header">
                 <div class="card-title">
-                    <span class="card-icon">📡</span>
-                    MQTT 通信协议
+                    <span class="card-icon">🌐</span>
+                    九、MQTT 通信协议
                 </div>
             </div>
-            <h3 style="color: #00d4ff; margin: 15px 0 10px; font-size: 1em;">服务器配置</h3>
+
+            <h3 style="color: #00d4ff; margin: 15px 0;">服务器（默认）</h3>
             <div class="table-container">
                 <table>
                     <tr>
@@ -872,7 +928,8 @@
                     </tr>
                 </table>
             </div>
-            <h3 style="color: #00d4ff; margin: 15px 0 10px; font-size: 1em;">Topic 定义</h3>
+
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">Topic</h3>
             <div class="table-container">
                 <table>
                     <tr>
@@ -892,9 +949,10 @@
                     </tr>
                 </table>
             </div>
-            <h3 style="color: #00d4ff; margin: 15px 0 10px; font-size: 1em;">上报数据格式</h3>
+
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">上报数据格式</h3>
             <div class="code-block">
-{
+<pre>{
   "temperature": 25.3,       // 温度 (°C)
   "light": 1000,             // 光敏电压 (mV)
   "mode": "auto",            // 模式: auto / manual
@@ -903,11 +961,12 @@
   "relay4": true,            // 风扇: true=开 false=关
   "temp_threshold": 30.0,    // 温度阈值
   "light_threshold": 1000    // 光照阈值
-}
+}</pre>
             </div>
-            <h3 style="color: #00d4ff; margin: 15px 0 10px; font-size: 1em;">远程控制命令</h3>
+
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">远程控制命令</h3>
             <div class="code-block">
-// 控制继电器
+<pre>// 控制继电器
 {"cmd": "set_relay", "relay": 3, "value": true}   // 开灯
 {"cmd": "set_relay", "relay": 4, "value": false}  // 关风扇
 
@@ -916,22 +975,35 @@
 {"cmd": "set_mode", "mode": "manual"}
 
 // 设置阈值
-{"cmd": "set_threshold", "temp": 40.0}
-{"cmd": "set_threshold", "light": 800}
+{"cmd": "set_threshold", "temp": 40.0}           // 温度阈值
+{"cmd": "set_threshold", "light": 800}           // 光照阈值
 
 // 查询状态
 {"cmd": "get_status"}
 
 // 远程重启
-{"cmd": "reboot"}
+{"cmd": "reboot"}</pre>
             </div>
+
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">用 MQTTX 测试</h3>
+            <ol style="color: #a0a0a0; margin-left: 20px; line-height: 2;">
+                <li>安装 MQTTX 客户端</li>
+                <li>新建连接:
+                    <ul style="margin-left: 20px;">
+                        <li>Host: <code>47.98.170.180</code> Port: <code>8081</code></li>
+                        <li>Username: <code>dzdx_emqx</code> Password: <code>Jp4!sQ7$</code></li>
+                    </ul>
+                </li>
+                <li>订阅 <code>chemctrl/PCT_100_001/status</code> 看上报</li>
+                <li>向 <code>chemctrl/PCT_100_001/command</code> 发控制命令</li>
+            </ol>
         </div>
 
         <div id="auto" class="card">
             <div class="card-header">
                 <div class="card-title">
                     <span class="card-icon">🤖</span>
-                    自动模式逻辑
+                    十、自动模式逻辑
                 </div>
             </div>
             <div class="table-container">
@@ -958,36 +1030,55 @@
                     </tr>
                 </table>
             </div>
-        </div>
 
-        <div class="card">
-            <div class="card-header">
-                <div class="card-title">
-                    <span class="card-icon">📐</span>
-                    光照换算公式
-                </div>
-            </div>
+            <h3 style="color: #00d4ff; margin: 20px 0 15px;">光照换算公式</h3>
             <div class="code-block">
-raw = mV × 4095 / 3100        (mV → 12-bit ADC)
+<pre>raw = mV × 4095 / 3100        (mV → 12-bit ADC)
 inv = 4095 - raw               (反相: 暗→0, 亮→4095)
-lux = inv² / 30000             (近似照度)
+lux = inv² / 30000             (近似照度)</pre>
             </div>
         </div>
 
         <footer>
-            <p>PCT-100 智能控制系统 使用说明书 v1.0</p>
-            <p style="margin-top: 8px; color: #555;">基于 ESP32-C3 · MQTT 3.1.1 · 深色主题设计</p>
+            <p>PCT-100 智能控制系统 · 使用说明</p>
+            <p style="margin-top: 5px;">基于 ESP32-C3 · 支持 WiFi/MQTT 远程控制</p>
         </footer>
     </div>
 
     <script>
-        document.querySelectorAll('.nav-btn').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 导航高亮
+        const sections = document.querySelectorAll('.card[id]');
+        const navBtns = document.querySelectorAll('.nav-btn');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navBtns.forEach(btn => {
+                btn.style.background = '';
+                btn.style.borderColor = '';
+                if (btn.getAttribute('href') === '#' + current) {
+                    btn.style.background = 'rgba(0, 212, 255, 0.3)';
+                    btn.style.borderColor = '#00d4ff';
                 }
             });
         });
